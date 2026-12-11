@@ -2,9 +2,9 @@
 Initial analysis of on-sky data from the commissioning period of LSSTCam shows that the astrometric calibration is basically working. Nevertheless, it is apparent that improvement is achievable in a couple of areas: atmospheric turbulence is causing significant variation in observed positions that is not captured by the existing model; additionally, subtle variations in the detectors are causing subdominant but consistent distortions in the astrometry. (I may also include a description of building a new camera distortion model from the astrometry.) This document will describe our approach to correcting for these effects.
 
 \section{Modeling Atmospheric Turbulence with Gaussian Processes}
-To perform astrometric calibration on an ensemble of visits in the Rubin DRP pipeline, a two-part model is fit, which attempts to capture both the static distortions of the camera and telescope system and the variable per-visit distortion dependent on observing conditions (see \citeds{DMTN-266} for a full description). In the basic version of the model currently implemented, both of these parts are two-dimensional polynomials. 
+To perform astrometric calibration on an ensemble of visits in the Rubin DRP pipeline, a two-part model is fit, which attempts to capture both the static distortions of the camera and telescope system and the variable per-visit distortion dependent on observing conditions (see \citeds{DMTN-266} for a full description). In the basic version of the model currently implemented, both of these parts are two-dimensional polynomials.
 
-However, given the short exposure times used in LSST \citep{2019ApJ...873..111I}, a significant source of visit-to-visit variation comes from atmospheric turbulence, which is not easily modeled by a low-order polynomial. Figure~\ref{fig:measured turbulence} shows an example of the astrometric residuals remaining after the fiducial calibration has been performed. 
+However, given the short exposure times used in LSST \citep{2019ApJ...873..111I}, a significant source of visit-to-visit variation comes from atmospheric turbulence, which is not easily modeled by a low-order polynomial. Figure~\ref{fig:measured turbulence} shows an example of the astrometric residuals remaining after the fiducial calibration has been performed.
 \begin{figure}
 \includegraphics[width=\columnwidth]{2025052000348_1_measured.png}
 \caption{Astrometric residuals after performing the standard calibration. The right panel shows the E- and B-modes calculated from the correlation in the residuals.}
@@ -12,7 +12,7 @@ However, given the short exposure times used in LSST \citep{2019ApJ...873..111I}
 \end{figure}
 The correlation in the residuals is dominated by the curl-free E-mode (shown in the right panel of the figure), which is characteristic of residuals caused by atmospheric turbulence. (A few visits do show strong B-modes and require more investigation.) Following \citet{2021A&A...650A..81L} and \citet{2021AJ....162..106F}, there is strong evidence that atmospheric turbulence can be modeled well using Gaussian Processes.
 
-\textbf{Fill in description of GP procedure here.}
+\textbf{Fill in description of GP procedure here. See also \citet{RTN-129}.}
 
 Figure~\ref{fig:fit gp} shows the result of the Gaussian Process fit to the residuals shown in Figure~\ref{fig:measured turbulence}. \begin{figure}
 \includegraphics[width=\columnwidth]{2025052000348_0_gp.png}
@@ -29,7 +29,7 @@ Figure~\ref{fig:gp residuals} shows the final astrometric residuals after the Ga
 Applying this procedure to the ensemble of r-band visits in the COSMOS field, we can see how the Gaussian Processes correction affects the astrometric repeatability. Table~\ref{table:dmL2AstroErr} shows the dmL2AstroErr metric, which gives the median value of the standard deviation of measurements of associated sources.
 %\begin{tabular}{| p | p || p | p |}
 \begin{table}
-\begin{tabular}{||c c c c||} 
+\begin{tabular}{||c c c c||}
 \hline
 &&dML2AstroErr (mas)&\\
 \hline
