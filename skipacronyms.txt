@@ -1,0 +1,5 @@
+# List acronyms that should be ignored by generateAcronyms.py.
+YYYY
+MM
+DD
+B
